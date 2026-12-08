@@ -1,4 +1,6 @@
 # DevOps Capstone Template
+## devops-capstone-project
+The project demonstrates practical DevOps skills and principles throughout the software development lifecycle, including Agile planning, application development, automated testing, containerization, CI/CD pipelines, and deployment.
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Python 3.9](https://img.shields.io/badge/Python-3.9-green.svg)](https://shields.io/)
