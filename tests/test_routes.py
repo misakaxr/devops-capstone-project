@@ -151,3 +151,47 @@ class TestAccountService(TestCase):
         response = self.client.put(BASE_URL)
 
         self.assertEqual(response.status_code, status.HTTP_405_METHOD_NOT_ALLOWED)
+
+    def test_update_an_account(self):
+        """It should Update an Account"""
+        account = self._create_accounts(1)[0]
+        update_data = account.serialize()
+        update_data["name"] = "Updated Account"
+
+        response = self.client.put(
+            f"{BASE_URL}/{account.id}",
+            json=update_data,
+            content_type="application/json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        data = response.get_json()
+        self.assertEqual(data["id"], account.id)
+        self.assertEqual(data["name"], "Updated Account")
+
+    def test_update_account_not_found(self):
+        """It should return 404 when updating a nonexistent Account"""
+        account = AccountFactory().serialize()
+
+        response = self.client.put(
+            f"{BASE_URL}/0",
+            json=account,
+            content_type="application/json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+
+    def test_update_account_unsupported_media_type(self):
+        """It should reject an unsupported media type when updating"""
+        account = self._create_accounts(1)[0]
+        update_data = account.serialize()
+
+        response = self.client.put(
+            f"{BASE_URL}/{account.id}",
+            json=update_data,
+            content_type="text/html",
+        )
+
+        self.assertEqual(
+            response.status_code, status.HTTP_415_UNSUPPORTED_MEDIA_TYPE
+        )
