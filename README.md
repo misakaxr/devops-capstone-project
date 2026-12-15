@@ -1,4 +1,7 @@
 # DevOps Capstone Template
+
+![Build Status](https://github.com/misakaxr/devops-capstone-project/actions/workflows/ci-build.yaml/badge.svg)
+
 ## devops-capstone-project
 The project demonstrates practical DevOps skills and principles throughout the software development lifecycle, including Agile planning, application development, automated testing, containerization, CI/CD pipelines, and deployment.
 
