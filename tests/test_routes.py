@@ -215,6 +215,7 @@ class TestAccountService(TestCase):
 
         self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
         self.assertEqual(response.data, b"")
+
     def test_list_all_accounts(self):
         """It should List all Accounts"""
         accounts = self._create_accounts(3)
