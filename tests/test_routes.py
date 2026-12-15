@@ -151,3 +151,28 @@ class TestAccountService(TestCase):
         response = self.client.put(BASE_URL)
 
         self.assertEqual(response.status_code, status.HTTP_405_METHOD_NOT_ALLOWED)
+
+    def test_list_all_accounts(self):
+        """It should List all Accounts"""
+        accounts = self._create_accounts(3)
+
+        response = self.client.get(BASE_URL)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        data = response.get_json()
+        self.assertEqual(len(data), 3)
+
+        for account in accounts:
+            found = next(
+                (item for item in data if item["id"] == account.id), None
+            )
+            self.assertIsNotNone(found)
+            self.assertEqual(found["name"], account.name)
+            self.assertEqual(found["email"], account.email)
+
+    def test_list_no_accounts(self):
+        """It should return an empty list when no Accounts exist"""
+        response = self.client.get(BASE_URL)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.get_json(), [])
