@@ -60,6 +60,9 @@ spec:
           workspace: pipeline-workspace
       taskRef:
         name: flake8
+      params:
+        - name: requirements_file
+          value: ""
       runAfter:
         - clone
 
